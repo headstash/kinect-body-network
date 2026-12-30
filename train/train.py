@@ -210,3 +210,6 @@ if __name__ == '__main__':
     torch.save({'net': net.state_dict(), 'kept': kept.state_dict(), 'opt': opt.state_dict(), 'scale': scale.state_dict(), 'step': step}, last + '.new')
     os.replace(last + '.new', last), os.sync()
     print('at step', step, *(('peak GPU', torch.cuda.max_memory_allocated() >> 20, 'MB') if cuda else ()), flush=True)
+    for w in load._workers:  # they make people for ever; on an Intel Mac waiting for them to stop never ends
+        w.kill()
+    os._exit(0)

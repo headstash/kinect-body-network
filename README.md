@@ -189,6 +189,8 @@ python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 ```
 
+The network runs on Linux, Windows and Mac. You don't need a Kinect to try it.
+
 You need a depth picture in millimetres and a mask of which pixels are the person:
 
 ```python
@@ -209,7 +211,16 @@ exactly.
 
 ## Train it
 
-You need Linux, Python 3.12, an NVIDIA card with about 1.5 GB free, and [`gh`](https://cli.github.com) for the downloads.
+You need Python 3.12 and [`gh`](https://cli.github.com) for the downloads. No Kinect: the people are synthetic.
+
+| | |
+|---|---|
+| Linux with an NVIDIA card | What we trained on. Uses about 1.3 GB of the card's memory |
+| Mac with Apple Silicon | Trains on the Mac's own graphics |
+| Intel Mac | Good for using the network. Training works but takes many seconds a step. It gets older versions of PyTorch and ONNX Runtime, the last ones made for it |
+
+`scripts/check.sh` tries all of it on your computer in a few minutes. GitHub runs it on Linux and both kinds of Mac after
+every change.
 
 ```bash
 scripts/get-checkpoint.sh     # the newest, step 19,286. Skip it to start from nothing
@@ -232,14 +243,14 @@ python3 train/score_clips.py work my-clip.clip
 
 | | |
 |---|---|
-| `models/` | The trained network (step 17,953) |
-| `train/` | `train.py` trains, `people.py` makes the people, `motions.py` reads motion capture, `crop.py` cuts out, `export.py` writes ONNX, `score_clips.py` and `answers.py` try it on clips |
+| `models/` | The trained network (step 17,953), also in the release |
+| `train/` | `train.py` trains, `people.py` makes the people, `motions.py` reads motion capture, `crop.py` cuts out, `export.py` writes ONNX, `check.py` tries it on synthetic people, `score_clips.py` and `answers.py` try it on clips |
 | `data/motions.npz` | The poses. `scripts/get-motions.sh` makes them again from the recordings listed in `data/cmu/` |
 | `data/bodies/` | The two bodies. `make/build.sh` makes them again in Blender (we used 5.2.5), with MPFB 2.0.18's add-on zip beside it |
 | `clips/` | The three.js scene and the script the test clips were made with |
 | `pictures/` | This page's pictures. `make.py` draws nearly all of them from the real data |
 | `results/` | The training log, and the scores on the clips |
-| [Release `v1`](../../releases/tag/v1) | Two checkpoints, and the poses used up to step 3,500 |
+| [Release `v1`](../../releases/tag/v1) | The trained network, two checkpoints to train on from, and the poses used up to step 3,500 |
 
 ## Sources
 
