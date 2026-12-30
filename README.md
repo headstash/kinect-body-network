@@ -219,8 +219,8 @@ You need Python 3.12 and [`gh`](https://cli.github.com) for the downloads. No Ki
 | Mac with Apple Silicon | Trains on the Mac's own graphics |
 | Intel Mac | Trains on the processor. It gets older versions of PyTorch and ONNX Runtime, the last ones made for it |
 
-`scripts/check.sh` tries all of it on your computer in a few minutes. GitHub runs it on Linux and both kinds of Mac after
-every change.
+`scripts/check.sh` tries all of it on your computer in a few minutes. It can also be run on GitHub, on Linux and both kinds of
+Mac, from the Actions tab.
 
 ```bash
 scripts/get-checkpoint.sh     # the newest, step 19,286. Skip it to start from nothing

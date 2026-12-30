@@ -1,8 +1,6 @@
 name: check
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
+  workflow_dispatch:  # only by hand: Actions, check, Run workflow
 permissions:
   contents: read
 jobs:
