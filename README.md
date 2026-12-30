@@ -217,7 +217,7 @@ You need Python 3.12 and [`gh`](https://cli.github.com) for the downloads. No Ki
 |---|---|
 | Linux with an NVIDIA card | What we trained on. Uses about 1.3 GB of the card's memory |
 | Mac with Apple Silicon | Trains on the Mac's own graphics |
-| Intel Mac | Good for using the network. Training works but takes many seconds a step. It gets older versions of PyTorch and ONNX Runtime, the last ones made for it |
+| Intel Mac | Trains on the processor. It gets older versions of PyTorch and ONNX Runtime, the last ones made for it |
 
 `scripts/check.sh` tries all of it on your computer in a few minutes. GitHub runs it on Linux and both kinds of Mac after
 every change.
