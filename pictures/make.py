@@ -25,7 +25,10 @@ LEFT, RIGHT = {4, 5, 6, 7, 21, 22, 12, 13, 14, 15}, {8, 9, 10, 11, 23, 24, 16, 1
 
 
 def font(size, bold=False):
-    return ImageFont.truetype(f"/usr/share/fonts/truetype/noto/NotoSans-{'Bold' if bold else 'Regular'}.ttf", size)
+    for path in (f"/usr/share/fonts/truetype/noto/NotoSans-{'Bold' if bold else 'Regular'}.ttf", f"/System/Library/Fonts/Supplemental/Arial{' Bold' if bold else ''}.ttf"):
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default(size)
 
 
 def smooth(a, on, times):

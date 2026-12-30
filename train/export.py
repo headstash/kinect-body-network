@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The trained network as ONNX, checked against itself: export.py <work folder> <out.onnx>"""
-import os, sys
+import inspect, os, sys
 import numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from train import Net
@@ -19,7 +19,8 @@ class Joints(torch.nn.Module):
 net = Net().eval()
 net.load_state_dict(torch.load(sys.argv[1] + '/last.pt', map_location='cpu')['kept'])
 x = torch.rand(1, 2, 192, 192)
-torch.onnx.export(Joints(net), (x,), sys.argv[2], input_names=['picture'], output_names=['joints', 'errors'], opset_version=18, dynamo=True, external_data=False)
+new = dict(dynamo=True, external_data=False) if 'dynamo' in inspect.signature(torch.onnx.export).parameters else {}  # PyTorch 2.2, the last for Intel Macs, has only the older exporter
+torch.onnx.export(Joints(net), (x,), sys.argv[2], input_names=['picture'], output_names=['joints', 'errors'], opset_version=18, **new)
 import onnx
 m = onnx.load(sys.argv[2])  # the exporter writes this computer's folders into every node
 for part in (m, m.graph, *m.graph.node, *m.graph.value_info, *m.graph.input, *m.graph.output, *m.graph.initializer, *m.functions):

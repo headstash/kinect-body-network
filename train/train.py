@@ -7,7 +7,7 @@ Goes on from <work folder>/last.pt; the work folder holds motions.npz. Said
 every 500 steps: the loss and the mean joint error on people doing motions
 kept out of the training.
 """
-import argparse, math, os, signal, sys, time
+import argparse, contextlib, math, os, platform, signal, sys, time
 import numpy as np
 import torch, torch.nn as nn, torch.nn.functional as TF
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -125,40 +125,57 @@ def off(at, y):
     return (at - y) * METRES.to(y.device)
 
 
-def settle(net, load, batches=24):
+def best_device():
+    if torch.cuda.is_available():
+        return 'cuda'
+    # An Intel Mac's graphics card says it is there too, but PyTorch no longer looks after it.
+    return 'mps' if torch.backends.mps.is_available() and platform.machine() == 'arm64' else 'cpu'
+
+
+def half(device):
+    """Half precision, where it is well tried: NVIDIA's cards."""
+    return torch.autocast('cuda', torch.float16) if device == 'cuda' else contextlib.nullcontext()
+
+
+def settle(net, load, device, batches=24):
     """Its norms' means and spreads measured again with the weights as they are: the running ones lag behind and ruin the answers."""
     norms = [m for m in net.modules() if isinstance(m, nn.BatchNorm2d)]
     for m in norms:
         m.reset_running_stats()
         m.momentum = None  # a plain mean
     net.train()
-    with torch.no_grad(), torch.autocast('cuda', torch.float16):
+    with torch.no_grad(), half(device):
         for _ in range(batches):
-            net(next(load)[0].cuda(non_blocking=True))
+            net(next(load)[0].to(device, non_blocking=True))
     net.eval()
 
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('work'), a.add_argument('--minutes', type=float, default=10), a.add_argument('--batch', type=int, default=96)
-    a.add_argument('--workers', type=int, default=8), a.add_argument('--total', type=int, default=24000), a.add_argument('--lr', type=float, default=1.2e-3)
+    a.add_argument('--workers', type=int, default=min(8, os.cpu_count())), a.add_argument('--total', type=int, default=24000), a.add_argument('--lr', type=float, default=1.2e-3)
+    a.add_argument('--device', default=best_device(), help='cuda, mps (Apple Silicon) or cpu')
     a = a.parse_args()
+    device, cuda = a.device, a.device == 'cuda'
     began = time.time()
     torch.backends.cudnn.benchmark = True
-    torch.cuda.set_per_process_memory_fraction(.6)
-    net = Net().cuda()
-    kept = Net().cuda().eval()  # the slow average of the weights: what is used
+    if cuda:
+        torch.cuda.set_per_process_memory_fraction(.6)
+    net = Net().to(device)
+    kept = Net().to(device).eval()  # the slow average of the weights: what is used
     opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=.02)
-    scale = torch.amp.GradScaler()
+    scale = torch.cuda.amp.GradScaler(enabled=cuda) if not hasattr(torch.amp, 'GradScaler') else torch.amp.GradScaler(enabled=cuda)
     step, last = 0, a.work + '/last.pt'
     if os.path.exists(last):
-        s = torch.load(last, map_location='cuda')
-        net.load_state_dict(s['net']), kept.load_state_dict(s['kept']), opt.load_state_dict(s['opt']), scale.load_state_dict(s['scale'])
+        s = torch.load(last, map_location=device)
+        net.load_state_dict(s['net']), kept.load_state_dict(s['kept']), opt.load_state_dict(s['opt'])
+        if cuda and s['scale']:  # empty from a computer without one
+            scale.load_state_dict(s['scale'])
         step = s['step']
     else:
         kept.load_state_dict(net.state_dict())
-    print(sum(p.numel() for p in net.parameters()) / 1e6, 'M numbers, from step', step, flush=True)
-    load = iter(torch.utils.data.DataLoader(Made(a.work, a.batch, step + 1), None, num_workers=a.workers, pin_memory=True, prefetch_factor=3))
+    print(sum(p.numel() for p in net.parameters()) / 1e6, 'M numbers, from step', step, 'on', device, flush=True)
+    load = iter(torch.utils.data.DataLoader(Made(a.work, a.batch, step + 1), None, num_workers=a.workers, pin_memory=cuda, prefetch_factor=3))
     test = [b for b, _ in zip(iter(Made(a.work, 128, 7, held=True)), range(4))]
     first = step
     stop = []  # asked to let go of the GPU: what is learnt so far is saved
@@ -166,8 +183,8 @@ if __name__ == '__main__':
     while step < a.total and time.time() - began < a.minutes * 60 and not stop:
         for g in opt.param_groups:
             g['lr'] = a.lr * min(1, (step + 1) / 300) * (.02 + .98 * (.5 + .5 * math.cos(math.pi * step / a.total)))
-        x, y = (t.cuda(non_blocking=True) for t in next(load))
-        with torch.autocast('cuda', torch.float16):
+        x, y = (t.to(device, non_blocking=True) for t in next(load))
+        with half(device):
             at, sure, around = net(x)
         e = off(at, y)
         far = e.abs().sum(-1)
@@ -184,12 +201,12 @@ if __name__ == '__main__':
             for p, q in zip(kept.state_dict().values(), net.state_dict().values()):
                 p.lerp_(q, 1 - keep) if p.is_floating_point() else p.copy_(q)
         if step % 500 == 0:
-            settle(kept, load)
-            with torch.no_grad(), torch.autocast('cuda', torch.float16):
-                mm = [off(kept(x.cuda())[0], y.cuda()).norm(dim=-1).mean(0) for x, y in test]
+            settle(kept, load, device)
+            with torch.no_grad(), half(device):
+                mm = [off(kept(x.to(device))[0], y.to(device)).norm(dim=-1).mean(0) for x, y in test]
             mm = torch.stack(mm).mean(0) * 1000
             print(f'step {step}  loss {loss.item():.3f}  kept-out motions {mm.mean():.0f} mm (shoulders {mm[[4, 8]].mean():.0f}, wrists {mm[[6, 10]].mean():.0f}, ankles {mm[[14, 18]].mean():.0f})  {(step - first) * a.batch / (time.time() - began):.0f} a second', flush=True)
-    settle(kept, load)
+    settle(kept, load, device)
     torch.save({'net': net.state_dict(), 'kept': kept.state_dict(), 'opt': opt.state_dict(), 'scale': scale.state_dict(), 'step': step}, last + '.new')
     os.replace(last + '.new', last), os.sync()
-    print('at step', step, 'peak GPU', torch.cuda.max_memory_allocated() >> 20, 'MB', flush=True)
+    print('at step', step, *(('peak GPU', torch.cuda.max_memory_allocated() >> 20, 'MB') if cuda else ()), flush=True)
