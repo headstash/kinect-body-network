@@ -1,0 +1,70 @@
+11.122685 M numbers, from step 0
+step 500  loss 0.765  kept-out motions 108 mm (shoulders 70, wrists 137, ankles 116)  435 a second
+step 1000  loss 0.593  kept-out motions 86 mm (shoulders 54, wrists 108, ankles 92)  441 a second
+step 1500  loss 0.304  kept-out motions 79 mm (shoulders 48, wrists 99, ankles 84)  475 a second
+at step 1500 peak GPU 1177 MB
+11.122685 M numbers, from step 1500
+step 2000  loss 0.274  kept-out motions 71 mm (shoulders 44, wrists 89, ankles 75)  461 a second
+step 2500  loss 0.290  kept-out motions 70 mm (shoulders 42, wrists 89, ankles 74)  396 a second
+at step 2791 peak GPU 1264 MB
+11.122685 M numbers, from step 2791
+step 3000  loss 0.215  kept-out motions 65 mm (shoulders 39, wrists 83, ankles 68)  286 a second
+step 3500  loss 0.269  kept-out motions 61 mm (shoulders 37, wrists 76, ankles 65)  313 a second
+at step 3752 peak GPU 1264 MB
+11.122685 M numbers, from step 3752
+step 4000  loss 0.434  kept-out motions 75 mm (shoulders 45, wrists 100, ankles 69)  344 a second
+step 4500  loss 0.389  kept-out motions 71 mm (shoulders 43, wrists 94, ankles 65)  459 a second
+step 5000  loss 0.354  kept-out motions 68 mm (shoulders 40, wrists 90, ankles 61)  488 a second
+at step 5311 peak GPU 1264 MB
+11.122685 M numbers, from step 5311
+step 5500  loss 0.309  kept-out motions 65 mm (shoulders 38, wrists 84, ankles 59)  356 a second
+step 6000  loss 0.253  kept-out motions 63 mm (shoulders 38, wrists 82, ankles 57)  424 a second
+step 6500  loss 0.304  kept-out motions 63 mm (shoulders 37, wrists 83, ankles 57)  442 a second
+at step 6673 peak GPU 1264 MB
+11.122685 M numbers, from step 6673
+step 7000  loss 0.270  kept-out motions 60 mm (shoulders 35, wrists 78, ankles 53)  389 a second
+step 7500  loss 0.369  kept-out motions 60 mm (shoulders 35, wrists 79, ankles 54)  435 a second
+step 8000  loss 0.283  kept-out motions 58 mm (shoulders 33, wrists 76, ankles 52)  465 a second
+at step 8148 peak GPU 1263 MB
+11.122685 M numbers, from step 8148
+step 8500  loss 0.343  kept-out motions 58 mm (shoulders 33, wrists 76, ankles 52)  416 a second
+step 9000  loss 0.235  kept-out motions 57 mm (shoulders 33, wrists 74, ankles 52)  376 a second
+at step 9384 peak GPU 1263 MB
+11.122685 M numbers, from step 9384
+step 9500  loss 0.251  kept-out motions 55 mm (shoulders 32, wrists 69, ankles 51)  283 a second
+step 10000  loss 0.243  kept-out motions 55 mm (shoulders 31, wrists 70, ankles 50)  393 a second
+step 10500  loss 0.272  kept-out motions 53 mm (shoulders 30, wrists 68, ankles 47)  397 a second
+at step 10665 peak GPU 1264 MB
+11.122685 M numbers, from step 10665
+step 11000  loss 0.128  kept-out motions 53 mm (shoulders 30, wrists 69, ankles 46)  281 a second
+step 11500  loss 0.135  kept-out motions 53 mm (shoulders 29, wrists 69, ankles 46)  300 a second
+at step 11685 peak GPU 1264 MB
+11.122685 M numbers, from step 11685
+step 12000  loss 0.160  kept-out motions 51 mm (shoulders 28, wrists 66, ankles 46)  264 a second
+step 12500  loss 0.133  kept-out motions 51 mm (shoulders 28, wrists 65, ankles 47)  346 a second
+at step 12905 peak GPU 1264 MB
+11.122685 M numbers, from step 12905
+step 13000  loss 0.154  kept-out motions 51 mm (shoulders 28, wrists 65, ankles 47)  257 a second
+step 13500  loss 0.150  kept-out motions 50 mm (shoulders 28, wrists 64, ankles 47)  396 a second
+step 14000  loss 0.139  kept-out motions 50 mm (shoulders 27, wrists 64, ankles 45)  406 a second
+at step 14208 peak GPU 1262 MB
+11.122685 M numbers, from step 14208
+step 14500  loss 0.173  kept-out motions 49 mm (shoulders 27, wrists 62, ankles 45)  293 a second
+step 15000  loss 0.101  kept-out motions 48 mm (shoulders 27, wrists 61, ankles 43)  353 a second
+at step 15420 peak GPU 1263 MB
+11.122685 M numbers, from step 15420
+step 15500  loss 0.131  kept-out motions 48 mm (shoulders 26, wrists 61, ankles 43)  262 a second
+step 16000  loss 0.113  kept-out motions 47 mm (shoulders 27, wrists 60, ankles 43)  449 a second
+step 16500  loss 0.112  kept-out motions 47 mm (shoulders 26, wrists 59, ankles 42)  468 a second
+at step 16908 peak GPU 1263 MB
+11.122685 M numbers, from step 16908
+step 17000  loss 0.112  kept-out motions 47 mm (shoulders 26, wrists 60, ankles 42)  254 a second
+step 17500  loss 0.063  kept-out motions 47 mm (shoulders 26, wrists 60, ankles 43)  386 a second
+at step 17953 peak GPU 1262 MB
+11.122685 M numbers, from step 17953
+step 18000  loss 0.095  kept-out motions 46 mm (shoulders 26, wrists 58, ankles 42)  126 a second
+step 18500  loss 0.086  kept-out motions 46 mm (shoulders 25, wrists 58, ankles 42)  326 a second
+step 19000  loss 0.092  kept-out motions 46 mm (shoulders 25, wrists 59, ankles 41)  392 a second
+at step 19226 peak GPU 1264 MB
+11.122685 M numbers, from step 19226
+at step 19286 peak GPU 1264 MB

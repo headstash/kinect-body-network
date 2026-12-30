@@ -1,0 +1,8 @@
+standing  old  err   95 mm  jitter    2.8  updates (87%  bodies 1  (34 ms a picture)
+standing  NEW  err   70 mm  jitter    1.8  updates (77%  bodies 1  (23 ms a picture)
+walking   old  err  147 mm  jitter   45.8  updates (98%  bodies 1  (29 ms a picture)
+walking   NEW  err   86 mm  jitter   21.4  updates (97%  bodies 1  (26 ms a picture)
+side-on   old  err  192 mm  jitter   78.3  updates (97%  bodies 1  (30 ms a picture)
+side-on   NEW  err   98 mm  jitter   55.0  updates (93%  bodies 1  (27 ms a picture)
+samba     old  err  281 mm  jitter  214.8  updates (94%  bodies 1  (41 ms a picture)
+samba     NEW  err  149 mm  jitter   71.0  updates (92%  bodies 1  (34 ms a picture)

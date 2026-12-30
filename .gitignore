@@ -1,0 +1,10 @@
+work/
+venv/
+__pycache__/
+*.clip
+*.bvh
+profile/
+*.blend
+*.blend1
+add-on-*.zip
+data/bodies/pictures/
